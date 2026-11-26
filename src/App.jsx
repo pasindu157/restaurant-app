@@ -1,122 +1,119 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import MenuSection from './components/MenuSection';
+import AboutSection from './components/AboutSection';
+import Footer from './components/Footer';
+import DishModal from './components/DishModal';
+import CartDrawer from './components/CartDrawer';
+import ReservationModal from './components/ReservationModal';
+import DemoNoticeModal from './components/DemoNoticeModal';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [cart, setCart] = useState([]);
+  const [selectedDish, setSelectedDish] = useState(null);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isReservationOpen, setIsReservationOpen] = useState(false);
+  const [isDemoNoticeOpen, setIsDemoNoticeOpen] = useState(() => {
+    try {
+      return !localStorage.getItem('hasSeenDemoNotice');
+    } catch {
+      return true;
+    }
+  });
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const handleAddToCart = (dish, quantity = 1, note = '') => {
+    setCart((prev) => {
+      const existingIndex = prev.findIndex(
+        (entry) => entry.id === dish.id && (entry.note || '') === note
+      );
+      if (existingIndex > -1) {
+        return prev.map((entry, idx) =>
+          idx === existingIndex
+            ? { ...entry, quantity: entry.quantity + quantity }
+            : entry
+        );
+      }
+      return [...prev, { ...dish, quantity, note }];
+    });
+  };
+
+  const handleUpdateQtyByDish = (dishId, nextQty) => {
+    setCart((prev) => {
+      if (nextQty <= 0) {
+        return prev.filter((entry) => entry.id !== dishId);
+      }
+      const firstIndex = prev.findIndex((entry) => entry.id === dishId);
+      if (firstIndex === -1) return prev;
+
+      return prev.map((entry, idx) =>
+        idx === firstIndex ? { ...entry, quantity: nextQty } : entry
+      );
+    });
+  };
+
+  const handleUpdateCartItemQty = (itemIndex, nextQty) => {
+    setCart((prev) => {
+      if (nextQty <= 0) {
+        return prev.filter((_, idx) => idx !== itemIndex);
+      }
+      return prev.map((entry, idx) =>
+        idx === itemIndex ? { ...entry, quantity: nextQty } : entry
+      );
+    });
+  };
+
+  const handleRemoveCartItem = (itemIndex) => {
+    setCart((prev) => prev.filter((_, idx) => idx !== itemIndex));
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-shell">
+      <Navbar
+        cartCount={cartCount}
+        onOpenCart={() => setIsCartOpen(true)}
+        onOpenReservation={() => setIsReservationOpen(true)}
+      />
 
-      <div className="ticks"></div>
+      <main>
+        <Hero onOpenReservation={() => setIsReservationOpen(true)} />
+        <MenuSection
+          cart={cart}
+          onAdd={(dish) => handleAddToCart(dish, 1, '')}
+          onUpdateQty={handleUpdateQtyByDish}
+          onSelectDish={setSelectedDish}
+        />
+        <AboutSection />
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Footer onOpenReservation={() => setIsReservationOpen(true)} />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <DishModal
+        dish={selectedDish}
+        onClose={() => setSelectedDish(null)}
+        onAddWithOptions={handleAddToCart}
+      />
+
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cart={cart}
+        onUpdateItemQty={handleUpdateCartItemQty}
+        onRemoveItem={handleRemoveCartItem}
+        onClearCart={() => setCart([])}
+      />
+
+      <ReservationModal
+        isOpen={isReservationOpen}
+        onClose={() => setIsReservationOpen(false)}
+      />
+
+      <DemoNoticeModal
+        isOpen={isDemoNoticeOpen}
+        onClose={() => setIsDemoNoticeOpen(false)}
+      />
+    </div>
+  );
 }
-
-export default App

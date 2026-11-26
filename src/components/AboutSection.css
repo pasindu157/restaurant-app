@@ -1,0 +1,115 @@
+.about-section {
+  padding: 5rem 0;
+  background-color: var(--bg-warm);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.about-stat-badge {
+  position: absolute;
+  bottom: 1.5rem;
+  right: -1.25rem;
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-stat-badge strong {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.about-stat-badge span {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  color: rgba(250, 247, 242, 0.85);
+}
+
+.about-content .section-title em {
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+.about-lead {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  margin: 1rem 0 2rem;
+}
+
+.pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.pillar-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-item h3 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.pillar-item p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .about-stat-badge {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
