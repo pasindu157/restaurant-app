@@ -28,7 +28,7 @@ export default function AboutSection() {
       <div className="container about-grid">
         <div className="about-image-wrap">
           <img
-            src="/images/about-dining.jpg"
+            src={`${import.meta.env.BASE_URL}images/about-dining.jpg`}
             alt="Ceylon Hearth warm dining atmosphere"
             className="about-image"
           />
