@@ -1,6 +1,15 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Sparkles, Phone, Mail, MessageCircle, Globe, X, ArrowRight, ShieldAlert } from 'lucide-react';
-import './DemoNoticeModal.css';
+import { useState, useEffect, useCallback } from "react";
+import {
+  Sparkles,
+  Phone,
+  Mail,
+  MessageCircle,
+  Globe,
+  X,
+  ArrowRight,
+  ShieldAlert,
+} from "lucide-react";
+import "./DemoNoticeModal.css";
 
 export default function DemoNoticeModal({ isOpen, onClose }) {
   const [dontShowAgain, setDontShowAgain] = useState(false);
@@ -8,7 +17,7 @@ export default function DemoNoticeModal({ isOpen, onClose }) {
   const handleDismiss = useCallback(() => {
     if (dontShowAgain) {
       try {
-        localStorage.setItem('hasSeenDemoNotice', 'true');
+        localStorage.setItem("hasSeenDemoNotice", "true");
       } catch {
         // Ignore localStorage errors
       }
@@ -20,19 +29,23 @@ export default function DemoNoticeModal({ isOpen, onClose }) {
     if (!isOpen) return;
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         handleDismiss();
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, handleDismiss]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="demo-modal-backdrop" onClick={handleDismiss} role="presentation">
+    <div
+      className="demo-modal-backdrop"
+      onClick={handleDismiss}
+      role="presentation"
+    >
       <div
         className="demo-notice-card"
         onClick={(e) => e.stopPropagation()}
@@ -59,7 +72,10 @@ export default function DemoNoticeModal({ isOpen, onClose }) {
         </h2>
 
         <p className="demo-notice-desc">
-          This website is an <strong>interactive frontend demo</strong> built to showcase a modern, high-converting restaurant digital ordering and table reservation experience. No live payments or real restaurant bookings are processed here.
+          This website is an <strong>interactive frontend demo</strong> built to
+          showcase a modern, high-converting restaurant digital ordering and
+          table reservation experience. No live payments or real restaurant
+          bookings are processed here.
         </p>
 
         <div className="demo-pitch-box">
@@ -68,12 +84,14 @@ export default function DemoNoticeModal({ isOpen, onClose }) {
             <h3>Want a Custom Web App for Your Business?</h3>
           </div>
           <p className="demo-pitch-text">
-            Looking for a tailored restaurant ordering system, e-commerce storefront, portfolio, or full-stack software for your Sri Lankan or international business? Let&apos;s build it together!
+            Looking for a tailored restaurant ordering system, e-commerce
+            storefront, portfolio, or full-stack software for your Sri Lankan or
+            international business? Let&apos;s build it together!
           </p>
 
           <div className="demo-contact-grid">
             <a
-              href="https://wa.me/94771234567?text=Hi!%20I%20saw%20your%20restaurant%20demo%20app%20and%20would%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/94766491927?text=Hi!%20I%20saw%20your%20restaurant%20demo%20app%20and%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="contact-pill whatsapp-pill"
@@ -83,16 +101,16 @@ export default function DemoNoticeModal({ isOpen, onClose }) {
             </a>
 
             <a
-              href="mailto:contact.developer@example.com?subject=Inquiry%20regarding%20Custom%20Restaurant%20App"
+              href="mailto:nexoradigitalway@gmail.com?subject=Inquiry%20regarding%20Custom%20Restaurant%20App"
               className="contact-pill email-pill"
             >
               <Mail size={16} />
-              <span>contact.developer@example.com</span>
+              <span>nexoradigitalway@gmail.com</span>
             </a>
 
             <a href="tel:+94771234567" className="contact-pill phone-pill">
               <Phone size={16} />
-              <span>+94 77 123 4567</span>
+              <span>+94 76 649 1927</span>
             </a>
 
             <div className="contact-pill portfolio-pill">
