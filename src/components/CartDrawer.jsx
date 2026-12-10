@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   X,
   Plus,
@@ -9,6 +9,7 @@ import {
   MapPin,
   Store,
   UtensilsCrossed,
+  MessageCircle,
 } from 'lucide-react';
 import { formatLKR } from '../data/menuData';
 import './CartDrawer.css';
@@ -18,6 +19,10 @@ const ORDER_TYPES = [
   { id: 'pickup', label: 'Self-Pickup', icon: Store },
   { id: 'dine-in', label: 'Dine-In', icon: UtensilsCrossed },
 ];
+
+function generateOrderRef() {
+  return `CH-${Math.floor(1000 + Math.random() * 9000)}`;
+}
 
 export default function CartDrawer({
   isOpen,
@@ -33,6 +38,7 @@ export default function CartDrawer({
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [tableNumber, setTableNumber] = useState('');
   const [placedOrder, setPlacedOrder] = useState(null);
+  const formRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -55,7 +61,59 @@ export default function CartDrawer({
 
   const handlePlaceOrder = (e) => {
     e.preventDefault();
-    const orderRef = `CH-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderRef = generateOrderRef();
+    setPlacedOrder({
+      ref: orderRef,
+      type: orderType,
+      name: customerName.trim() || 'Guest',
+      total,
+      eta: orderType === 'delivery' ? '35–45 mins' : '15–25 mins',
+    });
+    onClearCart();
+  };
+
+  const handleWhatsAppOrder = () => {
+    if (formRef.current && !formRef.current.reportValidity()) {
+      return;
+    }
+
+    const orderRef = generateOrderRef();
+    const typeLabel =
+      ORDER_TYPES.find((t) => t.id === orderType)?.label || orderType;
+
+    const itemLines = cart.map((item) => {
+      const noteText = item.note ? ` (${item.note})` : '';
+      return `• ${item.quantity}x ${item.name}${noteText} — ${formatLKR(
+        item.price * item.quantity
+      )}`;
+    });
+
+    const lines = [
+      `*Ceylon Hearth — New Order (#${orderRef})*`,
+      `Order Type: ${typeLabel}`,
+      `Name: ${customerName.trim()}`,
+      `Mobile: ${customerPhone.trim()}`,
+      orderType === 'delivery'
+        ? `Address: ${deliveryAddress.trim()}`
+        : null,
+      orderType === 'dine-in' && tableNumber.trim()
+        ? `Table: ${tableNumber.trim()}`
+        : null,
+      '',
+      '*Items:*',
+      ...itemLines,
+      '',
+      `Subtotal: ${formatLKR(subtotal)}`,
+      `Service Charge (10%): ${formatLKR(serviceCharge)}`,
+      deliveryFee > 0 ? `Colombo Delivery Fee: ${formatLKR(deliveryFee)}` : null,
+      `*Total: ${formatLKR(total)}*`,
+    ].filter((line) => line !== null);
+
+    const whatsappUrl = `https://wa.me/94771234567?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
     setPlacedOrder({
       ref: orderRef,
       type: orderType,
@@ -211,7 +269,7 @@ export default function CartDrawer({
               ))}
             </ul>
 
-            <form className="checkout-form" onSubmit={handlePlaceOrder}>
+            <form ref={formRef} className="checkout-form" onSubmit={handlePlaceOrder}>
               <div className="checkout-fields">
                 <input
                   type="text"
@@ -271,9 +329,19 @@ export default function CartDrawer({
                 </div>
               </div>
 
-              <button type="submit" className="btn btn-primary place-order-btn">
-                Place Order · {formatLKR(total)}
-              </button>
+              <div className="checkout-actions">
+                <button type="submit" className="btn btn-primary place-order-btn">
+                  Place Order · {formatLKR(total)}
+                </button>
+                <button
+                  type="button"
+                  className="btn whatsapp-order-btn"
+                  onClick={handleWhatsAppOrder}
+                >
+                  <MessageCircle size={18} />
+                  <span>Order via WhatsApp · {formatLKR(total)}</span>
+                </button>
+              </div>
             </form>
           </div>
         )}

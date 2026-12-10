@@ -288,6 +288,24 @@
   padding-top: 0.3rem;
 }
 
+.checkout-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
 .place-order-btn {
   width: 100%;
+}
+
+.whatsapp-order-btn {
+  width: 100%;
+  background-color: #25d366;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+}
+
+.whatsapp-order-btn:hover {
+  background-color: #128c7e;
+  box-shadow: 0 6px 18px rgba(18, 140, 126, 0.3);
 }
