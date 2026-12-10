@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 import {
   X,
   Plus,
@@ -10,14 +10,14 @@ import {
   Store,
   UtensilsCrossed,
   MessageCircle,
-} from 'lucide-react';
-import { formatLKR } from '../data/menuData';
-import './CartDrawer.css';
+} from "lucide-react";
+import { formatLKR } from "../data/menuData";
+import "./CartDrawer.css";
 
 const ORDER_TYPES = [
-  { id: 'delivery', label: 'Colombo Delivery', icon: MapPin },
-  { id: 'pickup', label: 'Self-Pickup', icon: Store },
-  { id: 'dine-in', label: 'Dine-In', icon: UtensilsCrossed },
+  { id: "delivery", label: "Colombo Delivery", icon: MapPin },
+  { id: "pickup", label: "Self-Pickup", icon: Store },
+  { id: "dine-in", label: "Dine-In", icon: UtensilsCrossed },
 ];
 
 function generateOrderRef() {
@@ -32,31 +32,31 @@ export default function CartDrawer({
   onRemoveItem,
   onClearCart,
 }) {
-  const [orderType, setOrderType] = useState('delivery');
-  const [customerName, setCustomerName] = useState('');
-  const [customerPhone, setCustomerPhone] = useState('');
-  const [deliveryAddress, setDeliveryAddress] = useState('');
-  const [tableNumber, setTableNumber] = useState('');
+  const [orderType, setOrderType] = useState("delivery");
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [tableNumber, setTableNumber] = useState("");
   const [placedOrder, setPlacedOrder] = useState(null);
   const formRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
   const serviceCharge = Math.round(subtotal * 0.1);
-  const deliveryFee = orderType === 'delivery' && cart.length > 0 ? 350 : 0;
+  const deliveryFee = orderType === "delivery" && cart.length > 0 ? 350 : 0;
   const total = subtotal + serviceCharge + deliveryFee;
 
   const handlePlaceOrder = (e) => {
@@ -65,9 +65,9 @@ export default function CartDrawer({
     setPlacedOrder({
       ref: orderRef,
       type: orderType,
-      name: customerName.trim() || 'Guest',
+      name: customerName.trim() || "Guest",
       total,
-      eta: orderType === 'delivery' ? '35–45 mins' : '15–25 mins',
+      eta: orderType === "delivery" ? "35–45 mins" : "15–25 mins",
     });
     onClearCart();
   };
@@ -82,9 +82,9 @@ export default function CartDrawer({
       ORDER_TYPES.find((t) => t.id === orderType)?.label || orderType;
 
     const itemLines = cart.map((item) => {
-      const noteText = item.note ? ` (${item.note})` : '';
+      const noteText = item.note ? ` (${item.note})` : "";
       return `• ${item.quantity}x ${item.name}${noteText} — ${formatLKR(
-        item.price * item.quantity
+        item.price * item.quantity,
       )}`;
     });
 
@@ -93,33 +93,33 @@ export default function CartDrawer({
       `Order Type: ${typeLabel}`,
       `Name: ${customerName.trim()}`,
       `Mobile: ${customerPhone.trim()}`,
-      orderType === 'delivery'
-        ? `Address: ${deliveryAddress.trim()}`
-        : null,
-      orderType === 'dine-in' && tableNumber.trim()
+      orderType === "delivery" ? `Address: ${deliveryAddress.trim()}` : null,
+      orderType === "dine-in" && tableNumber.trim()
         ? `Table: ${tableNumber.trim()}`
         : null,
-      '',
-      '*Items:*',
+      "",
+      "*Items:*",
       ...itemLines,
-      '',
+      "",
       `Subtotal: ${formatLKR(subtotal)}`,
       `Service Charge (10%): ${formatLKR(serviceCharge)}`,
-      deliveryFee > 0 ? `Colombo Delivery Fee: ${formatLKR(deliveryFee)}` : null,
+      deliveryFee > 0
+        ? `Colombo Delivery Fee: ${formatLKR(deliveryFee)}`
+        : null,
       `*Total: ${formatLKR(total)}*`,
     ].filter((line) => line !== null);
 
-    const whatsappUrl = `https://wa.me/94771234567?text=${encodeURIComponent(
-      lines.join('\n')
+    const whatsappUrl = `https://wa.me/94766491927?text=${encodeURIComponent(
+      lines.join("\n"),
     )}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     setPlacedOrder({
       ref: orderRef,
       type: orderType,
-      name: customerName.trim() || 'Guest',
+      name: customerName.trim() || "Guest",
       total,
-      eta: orderType === 'delivery' ? '35–45 mins' : '15–25 mins',
+      eta: orderType === "delivery" ? "35–45 mins" : "15–25 mins",
     });
     onClearCart();
   };
@@ -130,7 +130,11 @@ export default function CartDrawer({
   };
 
   return (
-    <div className="drawer-backdrop" onClick={handleCloseDrawer} role="presentation">
+    <div
+      className="drawer-backdrop"
+      onClick={handleCloseDrawer}
+      role="presentation"
+    >
       <aside
         className="cart-drawer"
         onClick={(e) => e.stopPropagation()}
@@ -202,14 +206,18 @@ export default function CartDrawer({
           </div>
         ) : (
           <div className="drawer-content">
-            <div className="order-type-tabs" role="group" aria-label="Order type">
+            <div
+              className="order-type-tabs"
+              role="group"
+              aria-label="Order type"
+            >
               {ORDER_TYPES.map((type) => {
                 const Icon = type.icon;
                 return (
                   <button
                     key={type.id}
                     type="button"
-                    className={`order-type-btn ${orderType === type.id ? 'active' : ''}`}
+                    className={`order-type-btn ${orderType === type.id ? "active" : ""}`}
                     onClick={() => setOrderType(type.id)}
                   >
                     <Icon size={15} />
@@ -221,7 +229,10 @@ export default function CartDrawer({
 
             <ul className="cart-items-list">
               {cart.map((item, index) => (
-                <li key={`${item.id}-${item.note || ''}-${index}`} className="cart-item">
+                <li
+                  key={`${item.id}-${item.note || ""}-${index}`}
+                  className="cart-item"
+                >
                   <img
                     src={item.image}
                     alt={item.name}
@@ -248,7 +259,9 @@ export default function CartDrawer({
                         <button
                           type="button"
                           className="qty-btn"
-                          onClick={() => onUpdateItemQty(index, item.quantity - 1)}
+                          onClick={() =>
+                            onUpdateItemQty(index, item.quantity - 1)
+                          }
                           aria-label="Decrease quantity"
                         >
                           <Minus size={14} />
@@ -257,7 +270,9 @@ export default function CartDrawer({
                         <button
                           type="button"
                           className="qty-btn"
-                          onClick={() => onUpdateItemQty(index, item.quantity + 1)}
+                          onClick={() =>
+                            onUpdateItemQty(index, item.quantity + 1)
+                          }
                           aria-label="Increase quantity"
                         >
                           <Plus size={14} />
@@ -269,7 +284,11 @@ export default function CartDrawer({
               ))}
             </ul>
 
-            <form ref={formRef} className="checkout-form" onSubmit={handlePlaceOrder}>
+            <form
+              ref={formRef}
+              className="checkout-form"
+              onSubmit={handlePlaceOrder}
+            >
               <div className="checkout-fields">
                 <input
                   type="text"
@@ -287,7 +306,7 @@ export default function CartDrawer({
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   className="field-input"
                 />
-                {orderType === 'delivery' && (
+                {orderType === "delivery" && (
                   <input
                     type="text"
                     required
@@ -297,7 +316,7 @@ export default function CartDrawer({
                     className="field-input"
                   />
                 )}
-                {orderType === 'dine-in' && (
+                {orderType === "dine-in" && (
                   <input
                     type="text"
                     placeholder="Table Number (Optional, e.g., Table 04)"
@@ -330,7 +349,10 @@ export default function CartDrawer({
               </div>
 
               <div className="checkout-actions">
-                <button type="submit" className="btn btn-primary place-order-btn">
+                <button
+                  type="submit"
+                  className="btn btn-primary place-order-btn"
+                >
                   Place Order · {formatLKR(total)}
                 </button>
                 <button
